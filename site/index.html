@@ -17,6 +17,7 @@
   <script defer src="./assets/app.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="icon-eye" viewBox="0 0 64 40"><path d="M3 20S13 4 32 4s29 16 29 16S51 36 32 36 3 20 3 20Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="32" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="32" cy="20" r="3.2" fill="currentColor"/><path d="M32 1v5M32 34v5M1 20h5M58 20h5" stroke="currentColor" stroke-width="1" opacity=".55"/></symbol>
@@ -47,16 +48,17 @@
         <a href="#method" data-i18n="navMethod">Методология</a>
         <a href="#governance" data-i18n="navGovernance">Надзор</a>
         <a href="#about" data-i18n="navAbout">О проекте</a>
+        <a href="./command-center.html" data-i18n="navCommand">Командный центр</a>
       </nav>
       <div class="nav-actions">
         <button class="language-switch" type="button" data-lang-toggle aria-label="Switch language">EN</button>
-        <a class="nav-cta" href="#about"><span data-i18n="navCta">О проекте</span><svg><use href="#icon-arrow"/></svg></a>
+        <a class="nav-cta" href="./command-center.html"><span data-i18n="navCta">Открыть систему</span><svg><use href="#icon-arrow"/></svg></a>
         <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero section-wrap">
       <div class="hero-grid"></div>
       <div class="hero-copy">
@@ -65,7 +67,7 @@
         <p class="hero-lead" data-i18n="heroLead">Исследования в общественных интересах. Проверяемые факты. Защита человеческого достоинства. Ответственность без исключений.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#mission"><span data-i18n="heroPrimary">Изучить миссию</span><svg><use href="#icon-arrow"/></svg></a>
-          <a class="button button-quiet" href="#method"><span data-i18n="heroSecondary">Наш подход</span><span class="button-play">↘</span></a>
+          <a class="button button-quiet" href="./command-center.html"><span data-i18n="heroSecondary">Открыть платформу</span><span class="button-play">↘</span></a>
         </div>
         <div class="hero-proof">
           <span class="proof-icon"><svg><use href="#icon-shield"/></svg></span>
@@ -180,6 +182,30 @@
       <p class="empty-state" id="focus-empty" hidden data-i18n="noResults">По этому запросу ничего не найдено.</p>
     </section>
 
+
+    <section class="section section-platform section-wrap" id="platform">
+      <div class="section-kicker"><span>02 / PLATFORM ARCHITECTURE</span><span data-i18n="platformKicker">АРХИТЕКТУРА ПЛАТФОРМЫ</span></div>
+      <div class="platform-intro">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="platformEyebrow">ЕДИНАЯ СРЕДА РАБОТЫ</span></p>
+          <h2 data-i18n="platformTitle">ОТ ИССЛЕДОВАНИЯ<br><em>К ПРОВЕРЯЕМОМУ РЕЗУЛЬТАТУ.</em></h2>
+        </div>
+        <div class="platform-intro-side">
+          <p class="section-intro" data-i18n="platformIntro">Единая архитектура для организации исследовательской работы: от постановки вопроса и работы с источниками до экспертной проверки, публикации и независимого надзора.</p>
+          <a class="button button-primary" href="./command-center.html"><span data-i18n="platformButton">Открыть Command Center</span><svg><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="platform-grid">
+        <article class="platform-card reveal"><span class="platform-number">01 / INTELLIGENCE</span><div class="platform-symbol"><svg><use href="#icon-globe"/></svg></div><h3 data-i18n="platformIntelligence">Исследования и мониторинг</h3><p data-i18n="platformIntelligenceText">Поиск по разрешённым источникам, мониторинг официальных публикаций и аналитика с указанием происхождения данных.</p><span class="platform-card-foot">GLOBAL WATCH / SEARCH</span></article>
+        <article class="platform-card reveal"><span class="platform-number">02 / CASEWORK</span><div class="platform-symbol"><svg><use href="#icon-book"/></svg></div><h3 data-i18n="platformCases">Управление делами</h3><p data-i18n="platformCasesText">Структурирование исследовательских задач, хронологий, материалов, ролей и этапов независимой проверки.</p><span class="platform-card-foot">CASE LIFECYCLE / DOSSIER</span></article>
+        <article class="platform-card reveal"><span class="platform-number">03 / EVIDENCE</span><div class="platform-symbol"><svg><use href="#icon-shield"/></svg></div><h3 data-i18n="platformEvidence">Доказательства и проверка</h3><p data-i18n="platformEvidenceText">Происхождение, целостность, сопоставление источников, экспертная оценка и документирование ограничений.</p><span class="platform-card-foot">FORENSIC / VERIFICATION</span></article>
+        <article class="platform-card reveal"><span class="platform-number">04 / KNOWLEDGE</span><div class="platform-symbol"><svg><use href="#icon-network"/></svg></div><h3 data-i18n="platformKnowledge">Память и граф знаний</h3><p data-i18n="platformKnowledgeText">Связи между проверенными фактами, документами, темами и исследованиями с прозрачной историей изменений.</p><span class="platform-card-foot">LIVING KNOWLEDGE / GRAPH</span></article>
+        <article class="platform-card reveal"><span class="platform-number">05 / INSTITUTION</span><div class="platform-symbol"><svg><use href="#icon-scale"/></svg></div><h3 data-i18n="platformGovernance">Право и управление</h3><p data-i18n="platformGovernanceText">Юридическая оценка, права человека, конфликт интересов, контроль полномочий и обязательное человеческое утверждение.</p><span class="platform-card-foot">LEGAL / GOVERNANCE</span></article>
+        <article class="platform-card reveal"><span class="platform-number">06 / PUBLIC TRUST</span><div class="platform-symbol"><svg><use href="#icon-eye"/></svg></div><h3 data-i18n="platformTrust">Публичная подотчётность</h3><p data-i18n="platformTrustText">Редакционные стандарты, исправления, право на ответ, общественный контроль и независимый аудит.</p><span class="platform-card-foot">EDITORIAL / TRUST</span></article>
+      </div>
+      <div class="platform-disclaimer"><svg><use href="#icon-shield"/></svg><span data-i18n="platformDisclaimer">Командный центр сейчас является демонстрационным интерфейсом. Серверные интеграции, AI-агенты, защищённые каналы и реальные данные ещё не подключены.</span></div>
+    </section>
+
     <section class="section section-method section-wrap" id="method">
       <div class="section-kicker"><span>03 / THE METHOD</span><span data-i18n="methodKicker">МЕТОДОЛОГИЯ ИССЛЕДОВАНИЙ</span></div>
       <div class="method-layout">
@@ -233,7 +259,7 @@
           <p data-i18n="statusText">INEVITABLE находится на стадии проектирования и создания цифровой платформы. Этот сайт представляет концепцию и принципы проекта. Организационные подразделения, расследовательские процессы и защищённые каналы ещё не запущены.</p>
           <div class="status-divider"></div>
           <div class="status-notice"><svg><use href="#icon-shield"/></svg><p data-i18n="statusNotice">Не отправляйте через этот сайт конфиденциальные сведения, персональные данные, документы или материалы расследований. Форма защищённого приёма обращений пока не действует.</p></div>
-          <div class="status-meta"><span>VERSION 0.1.0</span><span>PUBLIC CONCEPT / 2026</span></div>
+          <div class="status-meta"><span>VERSION 0.2.0</span><span>PUBLIC CONCEPT / 2026</span></div>
         </div>
       </div>
     </section>
