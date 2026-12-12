@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#09090b">
+  <meta name="description" content="INEVITABLE Command Center — демонстрационный интерфейс исследовательской платформы.">
+  <title>Command Center — INEVITABLE</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/command-center.css"><script defer src="./assets/command-center.js"></script>
+</head>
+<body>
+  <svg class="icon-defs" aria-hidden="true">
+    <symbol id="i-eye" viewBox="0 0 64 40"><path d="M3 20S13 4 32 4s29 16 29 16S51 36 32 36 3 20 3 20Z"/><circle cx="32" cy="20" r="9"/><circle cx="32" cy="20" r="3" fill="currentColor"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H10l2 2h7.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.3"/><circle cx="5" cy="18" r="2.3"/><circle cx="19" cy="18" r="2.3"/><path d="m10.8 7-4.5 8.8M13.2 7l4.5 8.8M7.4 18h9.2"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v17M6 7h12M4 20h16M7 7l-4 7h8L7 7Zm10 0-4 7h8l-4-7Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="./index.html" aria-label="INEVITABLE public website"><span class="brand-mark"><svg><use href="#i-eye"/></svg><i></i></span><span class="brand-copy">INEVITABLE<span>COMMAND INTELLIGENCE</span></span></a>
+      <div class="workspace-label"><span class="live-dot"></span> DEMONSTRATION WORKSPACE</div>
+      <div class="side-section-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Навигация командного центра">
+        <button class="side-link active" data-view="overview"><svg><use href="#i-grid"/></svg><span>Обзор</span><kbd>01</kbd></button>
+        <button class="side-link" data-view="cases"><svg><use href="#i-folder"/></svg><span>Исследования и дела</span><kbd>02</kbd></button>
+        <button class="side-link" data-view="evidence"><svg><use href="#i-shield"/></svg><span>Материалы и источники</span><kbd>03</kbd></button>
+        <button class="side-link" data-view="watch"><svg><use href="#i-globe"/></svg><span>Global Watch</span><kbd>04</kbd></button>
+        <button class="side-link" data-view="knowledge"><svg><use href="#i-network"/></svg><span>Граф знаний</span><kbd>05</kbd></button>
+        <button class="side-link" data-view="verification"><svg><use href="#i-check"/></svg><span>Проверка</span><kbd>06</kbd></button>
+      </nav>
+      <div class="side-section-label side-section-spaced">INSTITUTION</div>
+      <nav class="side-nav">
+        <button class="side-link" data-view="agents"><svg><use href="#i-eye"/></svg><span>AI-агенты</span><kbd>07</kbd></button>
+        <button class="side-link" data-view="governance"><svg><use href="#i-scale"/></svg><span>Управление и надзор</span><kbd>08</kbd></button>
+        <button class="side-link" data-view="security"><svg><use href="#i-shield"/></svg><span>Безопасность</span><kbd>09</kbd></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="environment-card"><span class="environment-icon"><svg><use href="#i-shield"/></svg></span><div><b>DEMO MODE</b><span>Нет серверного подключения</span></div></div>
+        <a class="back-public" href="./index.html"><span>Публичный сайт</span><svg><use href="#i-arrow"/></svg></a>
+        <div class="sidebar-version">INEVITABLE / 0.2.0</div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Открыть меню"><svg><use href="#i-menu"/></svg></button>
+        <div class="breadcrumbs"><span>INEVITABLE</span><i>/</i><b id="breadcrumb-current">COMMAND CENTER</b></div>
+        <div class="topbar-actions"><label class="global-search"><svg><use href="#i-search"/></svg><input id="command-search" type="search" placeholder="Найти раздел..." autocomplete="off"><kbd>⌘ K</kbd></label><span class="topbar-status"><i></i> ПРОТОТИП</span></div>
+      </header>
+      <div class="content-wrap">
+        <div class="demo-banner"><svg><use href="#i-shield"/></svg><div><b>Демонстрационная среда</b><span>Данные ниже синтетические. Реальные источники, AI-модели, мониторинг, авторизация и защищённое хранилище не подключены.</span></div><button id="dismiss-banner" aria-label="Скрыть уведомление"><svg><use href="#i-close"/></svg></button></div>
+        <section class="view-panel active" data-panel="overview">
+          <div class="page-heading"><div><p class="eyebrow">01 / SITUATIONAL AWARENESS</p><h1>Ситуационный центр</h1><p class="page-subtitle">Единая рабочая среда для исследовательских процессов, проверки и институционального контроля.</p></div><div class="heading-meta"><span class="status-pill"><i></i> DEMO ENVIRONMENT</span><span class="mono">13 DEC 2026 / CONCEPT</span></div></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span>ПОДКЛЮЧЁННЫЕ ИСТОЧНИКИ</span><svg><use href="#i-globe"/></svg></div><strong>00</strong><div class="metric-bottom"><span>Нет активных интеграций</span><b>OFFLINE</b></div></article>
+            <article class="metric-card"><div class="metric-top"><span>АКТИВНЫЕ ДЕЛА</span><svg><use href="#i-folder"/></svg></div><strong>00</strong><div class="metric-bottom"><span>Рабочие дела не заведены</span><b>EMPTY</b></div></article>
+            <article class="metric-card"><div class="metric-top"><span>AI-АГЕНТЫ</span><svg><use href="#i-eye"/></svg></div><strong>00<span class="metric-denom"> / 15</span></strong><div class="metric-bottom"><span>Архитектура запланирована</span><b>PLANNED</b></div></article>
+            <article class="metric-card"><div class="metric-top"><span>ОЖИДАЮТ УТВЕРЖДЕНИЯ</span><svg><use href="#i-check"/></svg></div><strong>00</strong><div class="metric-bottom"><span>Нет внешних действий</span><b>NONE</b></div></article>
+          </div>
+          <div class="overview-grid">
+            <section class="panel readiness-panel"><div class="panel-heading"><div><p class="eyebrow">SYSTEM READINESS</p><h2>Состояние платформы</h2></div><span class="panel-tag">LIVE STATUS: OFFLINE</span></div>
+              <div class="readiness-list">
+                <div class="readiness-row"><span class="readiness-icon ready"><svg><use href="#i-check"/></svg></span><div><b>Публичный интерфейс</b><small>Статический сайт опубликован</small></div><span class="readiness-state ready-text">ДОСТУПЕН</span></div>
+                <div class="readiness-row"><span class="readiness-icon pending"><svg><use href="#i-clock"/></svg></span><div><b>Backend API</b><small>Серверная инфраструктура не развёрнута</small></div><span class="readiness-state">НЕ ПОДКЛЮЧЁН</span></div>
+                <div class="readiness-row"><span class="readiness-icon pending"><svg><use href="#i-clock"/></svg></span><div><b>Идентификация и доступ</b><small>SSO, MFA и роли требуют настройки</small></div><span class="readiness-state">НЕ НАСТРОЕНО</span></div>
+                <div class="readiness-row"><span class="readiness-icon pending"><svg><use href="#i-clock"/></svg></span><div><b>Защищённое хранилище</b><small>Ключи, резервирование и аудит не подключены</small></div><span class="readiness-state">НЕ НАСТРОЕНО</span></div>
+                <div class="readiness-row"><span class="readiness-icon pending"><svg><use href="#i-clock"/></svg></span><div><b>AI-оркестрация</b><small>Нет подключённых моделей и инструментов</small></div><span class="readiness-state">НЕ АКТИВНА</span></div>
+              </div>
+            </section>
+            <section class="panel launch-panel"><div class="panel-heading"><div><p class="eyebrow">QUICK ACCESS</p><h2>Быстрый доступ</h2></div><span class="panel-tag">LOCAL DEMO</span></div>
+              <div class="launch-grid">
+                <button class="launch-tile" data-open-view="cases"><span><svg><use href="#i-folder"/></svg></span><b>Новое исследование</b><small>Создать локальный черновик</small><i>↗</i></button>
+                <button class="launch-tile" data-open-view="evidence"><span><svg><use href="#i-shield"/></svg></span><b>Реестр материалов</b><small>Посмотреть источники</small><i>↗</i></button>
+                <button class="launch-tile" data-open-view="watch"><span><svg><use href="#i-globe"/></svg></span><b>Мониторинг</b><small>Настроить демо-наблюдение</small><i>↗</i></button>
+                <button class="launch-tile" data-open-view="agents"><span><svg><use href="#i-eye"/></svg></span><b>AI Council</b><small>Архитектура 15 агентов</small><i>↗</i></button>
+              </div>
+            </section>
+          </div>
+          <section class="panel roadmap-panel"><div class="panel-heading"><div><p class="eyebrow">IMPLEMENTATION ROADMAP</p><h2>Этапы создания INEVITABLE</h2></div><span class="panel-tag">PLANNED SEQUENCE</span></div>
+            <div class="roadmap">
+              <div class="roadmap-item complete"><span class="roadmap-node">01</span><div><b>Публичная основа</b><small>Сайт, визуальная система, структура репозитория</small></div><span class="roadmap-status">ВЫПОЛНЕНО</span></div>
+              <div class="roadmap-item current"><span class="roadmap-node">02</span><div><b>Интерактивный прототип</b><small>Навигация, рабочие представления, демонстрационные сценарии</small></div><span class="roadmap-status">В РАБОТЕ</span></div>
+              <div class="roadmap-item"><span class="roadmap-node">03</span><div><b>Backend и идентификация</b><small>API, роли, журналирование, управление сессиями</small></div><span class="roadmap-status">ЗАПЛАНИРОВАНО</span></div>
+              <div class="roadmap-item"><span class="roadmap-node">04</span><div><b>Данные и интеграции</b><small>Разрешённые источники, хранилище, проверка происхождения</small></div><span class="roadmap-status">ЗАПЛАНИРОВАНО</span></div>
+              <div class="roadmap-item"><span class="roadmap-node">05</span><div><b>Аудит и пилот</b><small>Безопасность, правовая оценка, независимое тестирование</small></div><span class="roadmap-status">ЗАПЛАНИРОВАНО</span></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view-panel" data-panel="cases">
+          <div class="page-heading"><div><p class="eyebrow">02 / CASE LIFECYCLE</p><h1>Исследования и дела</h1><p class="page-subtitle">Рабочие пространства для постановки вопросов, гипотез, хронологий и ответственных ролей.</p></div><button class="primary-button" data-open-modal="case"><svg><use href="#i-plus"/></svg> Новое исследование</button></div>
+          <div class="filter-row"><div class="filter-tabs"><button class="filter-tab active" data-case-filter="all">Все</button><button class="filter-tab" data-case-filter="draft">Черновики</button><button class="filter-tab" data-case-filter="template">Примеры</button></div><span class="mono-note">DEMO RECORDS ONLY</span></div>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>ИДЕНТИФИКАТОР</th><th>НАЗВАНИЕ</th><th>ТИП</th><th>СТАТУС</th><th>ОБНОВЛЕНО</th></tr></thead><tbody id="case-rows"></tbody></table><div class="empty-state" id="case-empty" hidden>Записей пока нет. Созданные здесь черновики существуют только в текущей вкладке браузера.</div></div>
+          <div class="notice-line"><svg><use href="#i-shield"/></svg><span>Не добавляйте персональные, конфиденциальные или чувствительные сведения. Это локальный интерфейс без защищённого серверного хранения.</span></div>
+        </section>
+
+        <section class="view-panel" data-panel="evidence">
+          <div class="page-heading"><div><p class="eyebrow">03 / SOURCE & EVIDENCE REGISTER</p><h1>Материалы и источники</h1><p class="page-subtitle">Реестр происхождения материалов, открытых ссылок и статуса проверки.</p></div><button class="primary-button" data-open-modal="source"><svg><use href="#i-plus"/></svg> Добавить запись</button></div>
+          <div class="evidence-summary"><div class="panel"><span class="eyebrow">PROVENANCE</span><strong>0</strong><small>Подтверждённых источников</small></div><div class="panel"><span class="eyebrow">INTEGRITY</span><strong>—</strong><small>Проверка целостности не подключена</small></div><div class="panel"><span class="eyebrow">CHAIN OF CUSTODY</span><strong>—</strong><small>Журнал передачи не реализован</small></div></div>
+          <div class="panel register-panel"><div class="panel-heading"><div><p class="eyebrow">SOURCE REGISTER</p><h2>Реестр записей</h2></div><span class="panel-tag">SESSION ONLY</span></div><div id="source-list" class="record-list"><div class="empty-state">Источники не добавлены. В демонстрации можно сохранить только публичную ссылку и краткое название в памяти текущей вкладки.</div></div></div>
+          <div class="notice-line"><svg><use href="#i-shield"/></svg><span>Добавление URL не означает, что источник проверен. Автоматическое получение и криптографическая фиксация материалов пока не реализованы.</span></div>
+        </section>
+
+        <section class="view-panel" data-panel="watch">
+          <div class="page-heading"><div><p class="eyebrow">04 / GLOBAL WATCH</p><h1>Глобальный мониторинг</h1><p class="page-subtitle">Концепция наблюдения за разрешёнными публичными источниками и официальными публикациями.</p></div><button class="primary-button" data-open-modal="monitor"><svg><use href="#i-plus"/></svg> Создать правило</button></div>
+          <div class="watch-status"><div class="watch-orb"><span></span><i></i></div><div><span class="eyebrow">NETWORK STATUS</span><h2>Нет активных подключений</h2><p>Мониторинг не выполняется в фоновом режиме. Для реальной работы потребуются источники, расписание, серверный сбор и контроль ошибок.</p></div><span class="status-pill"><i></i> OFFLINE</span></div>
+          <div class="panel"><div class="panel-heading"><div><p class="eyebrow">MONITORING RULES</p><h2>Правила наблюдения</h2></div><span class="panel-tag">LOCAL DRAFTS</span></div><div id="monitor-list" class="record-list"><div class="empty-state">Правила не созданы. Добавленные здесь правила будут только локальными черновиками и не запускают сбор данных.</div></div></div>
+          <div class="two-note-grid"><div class="note-card"><span class="eyebrow">SOURCE POLICY</span><b>Только разрешённые источники</b><p>Официальные реестры, публичные документы, открытые публикации и ресурсы, доступ к которым законен.</p></div><div class="note-card"><span class="eyebrow">HUMAN CONTROL</span><b>Без автоматических внешних действий</b><p>Система должна фиксировать происхождение информации и требовать человеческого подтверждения значимых решений.</p></div></div>
+        </section>
+
+        <section class="view-panel" data-panel="knowledge">
+          <div class="page-heading"><div><p class="eyebrow">05 / LIVING KNOWLEDGE</p><h1>Граф знаний</h1><p class="page-subtitle">Связи между источниками, документами, утверждениями и выводами с учётом происхождения информации.</p></div><span class="status-pill"><i></i> CONCEPT MODEL</span></div>
+          <div class="knowledge-layout"><div class="panel graph-panel"><div class="panel-heading"><div><p class="eyebrow">KNOWLEDGE GRAPH / SAMPLE</p><h2>Модель связей</h2></div><span class="panel-tag">SYNTHETIC</span></div>
+            <svg class="knowledge-graph" viewBox="0 0 720 440" role="img" aria-label="Схема связей между источником, документом, утверждением и проверкой">
+              <defs><filter id="nodeGlow"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+              <g class="graph-lines"><path d="M130 112 340 90M130 112 340 220M340 90 560 125M340 220 560 125M340 220 560 325M560 125 560 325"/><path d="M130 112 340 350" stroke-dasharray="4 7"/></g>
+              <g class="graph-node" data-node="source" tabindex="0" role="button"><rect x="35" y="75" width="190" height="74" rx="8"/><text x="130" y="105" text-anchor="middle">SOURCE</text><text x="130" y="126" text-anchor="middle" class="node-sub">Публичный источник</text></g>
+              <g class="graph-node" data-node="document" tabindex="0" role="button"><rect x="245" y="52" width="190" height="74" rx="8"/><text x="340" y="82" text-anchor="middle">DOCUMENT</text><text x="340" y="103" text-anchor="middle" class="node-sub">Документ</text></g>
+              <g class="graph-node" data-node="claim" tabindex="0" role="button"><rect x="245" y="183" width="190" height="74" rx="8"/><text x="340" y="213" text-anchor="middle">CLAIM</text><text x="340" y="234" text-anchor="middle" class="node-sub">Проверяемое утверждение</text></g>
+              <g class="graph-node" data-node="review" tabindex="0" role="button"><rect x="465" y="88" width="190" height="74" rx="8"/><text x="560" y="118" text-anchor="middle">REVIEW</text><text x="560" y="139" text-anchor="middle" class="node-sub">Независимая проверка</text></g>
+              <g class="graph-node" data-node="conclusion" tabindex="0" role="button"><rect x="465" y="288" width="190" height="74" rx="8"/><text x="560" y="318" text-anchor="middle">CONCLUSION</text><text x="560" y="339" text-anchor="middle" class="node-sub">Ограниченный вывод</text></g>
+              <g class="graph-node" data-node="context" tabindex="0" role="button"><rect x="245" y="313" width="190" height="74" rx="8"/><text x="340" y="343" text-anchor="middle">CONTEXT</text><text x="340" y="364" text-anchor="middle" class="node-sub">Контекст и ограничения</text></g>
+            </svg>
+            <div class="graph-legend"><span><i class="legend-dot"></i> Узел данных</span><span><i class="legend-line"></i> Проверяемая связь</span><span>Схема концептуальная</span></div>
+          </div><aside class="panel node-inspector"><span class="eyebrow">NODE INSPECTOR</span><h3 id="node-title">Выберите узел</h3><p id="node-description">Нажмите на элемент графа, чтобы увидеть его роль в исследовательской модели.</p><div class="inspector-meta"><span>PROVENANCE</span><b id="node-provenance">NOT ASSIGNED</b></div></aside></div>
+        </section>
+
+        <section class="view-panel" data-panel="verification">
+          <div class="page-heading"><div><p class="eyebrow">06 / EVIDENCE REVIEW</p><h1>Система проверки</h1><p class="page-subtitle">Многоуровневая проверка фактов, аргументации, ограничений и возможных альтернатив.</p></div><span class="status-pill"><i></i> FRAMEWORK</span></div>
+          <div class="verification-grid">
+            <article class="verification-card"><span>01</span><h3>Происхождение</h3><p>Кто создал материал, где он опубликован и каким способом получен.</p><b>PROVENANCE</b></article>
+            <article class="verification-card"><span>02</span><h3>Независимое подтверждение</h3><p>Сопоставление с независимыми источниками и первичными документами.</p><b>CORROBORATION</b></article>
+            <article class="verification-card"><span>03</span><h3>Альтернативы</h3><p>Проверка конкурирующих объяснений, контекста и неопределённости.</p><b>ADVERSARIAL REVIEW</b></article>
+            <article class="verification-card"><span>04</span><h3>Правовая и этическая оценка</h3><p>Законность доступа, приватность, риск вреда и общественная значимость.</p><b>LEGAL & ETHICS</b></article>
+            <article class="verification-card"><span>05</span><h3>Человеческое утверждение</h3><p>Ответственный эксперт утверждает вывод, ограничения и возможную публикацию.</p><b>HUMAN APPROVAL</b></article>
+            <article class="verification-card"><span>06</span><h3>Исправления и аудит</h3><p>История изменений, право на ответ и независимый контроль качества.</p><b>AUDIT TRAIL</b></article>
+          </div>
+          <div class="notice-line"><svg><use href="#i-shield"/></svg><span>Оценки достоверности не должны превращаться в автоматические обвинения или окончательные юридические выводы.</span></div>
+        </section>
+
+        <section class="view-panel" data-panel="agents">
+          <div class="page-heading"><div><p class="eyebrow">07 / COMMAND INTELLIGENCE</p><h1>Intelligence Council</h1><p class="page-subtitle">Планируемая архитектура из 15 специализированных AI-ролей с разграничением полномочий.</p></div><span class="status-pill"><i></i> 0 / 15 CONNECTED</span></div>
+          <div class="agent-notice"><svg><use href="#i-eye"/></svg><div><b>Это карта будущих ролей, а не работающие агенты.</b><p>Ни один агент сейчас не запущен. В реальной системе агенты должны работать в ограниченных разрешениях, журналироваться и передавать внешние и высокорисковые действия человеку.</p></div></div>
+          <div class="agent-grid">
+            <article class="agent-card"><span>01</span><div><b>AI Director</b><small>Оркестрация задач и контроль ограничений</small></div><i>PLANNED</i></article>
+            <article class="agent-card"><span>02</span><div><b>Source Discovery</b><small>Поиск разрешённых публичных источников</small></div><i>PLANNED</i></article>
+            <article class="agent-card"><span>03</span><div><b>Research Analyst</b><small>Сопоставление материалов и контекста</small></div><i>PLANNED</i></article>
+            <article class="agent-card"><span>04</span><div><b>Legal Analyst</b><small>Нормативный и правовой анализ</small></div><i>PLANNED</i></article>
+            <article class="agent-card"><span>05</span><div><b>Financial Analyst</b><small>Анализ документированной финансовой информации</small></div><i>PLANNED</i></article>
+            <article class="agent-card"><span>06</span><div><b>Corporate Analyst</b><small>Официальные реестры и структура собственности</small></div><i>PLANNED</i></article>
+            <article class="agent-card"><span>07</span><div><b>Regulatory Monitor</b><small>Публичные сообщения регуляторов</small></div><i>PLANNED</i></article>
+            <article class="agent-card"><span>08</span><div><b>Human Rights Analyst</b><small>Оценка прав человека и общественного интереса</small></div><i>PLANNED</i></article>
+            <article class="agent-card"><span>09</span><div><b>Digital Forensics</b><small>Целостность цифровых материалов</small></div><i>PLANNED</i></article>
+            <article class="agent-card"><span>10</span><div><b>Evidence Custodian</b><small>Происхождение и учёт доказательств</small></div><i>PLANNED</i></article>
+            <article class="agent-card"><span>11</span><div><b>Verification Analyst</b><small>Фактчекинг и независимое подтверждение</small></div><i>PLANNED</i></article>
+            <article class="agent-card"><span>12</span><div><b>Adversarial Reviewer</b><small>Поиск ошибок и альтернативных объяснений</small></div><i>PLANNED</i></article>
+            <article class="agent-card"><span>13</span><div><b>Editorial Assistant</b><small>Подготовка материалов для редакции</small></div><i>PLANNED</i></article>
+            <article class="agent-card"><span>14</span><div><b>Risk & Ethics Officer</b><small>Оценка рисков и возможного вреда</small></div><i>PLANNED</i></article>
+            <article class="agent-card"><span>15</span><div><b>Audit & Compliance</b><small>Журналирование и соблюдение стандартов</small></div><i>PLANNED</i></article>
+          </div>
+        </section>
+
+        <section class="view-panel" data-panel="governance">
+          <div class="page-heading"><div><p class="eyebrow">08 / INEVITABLE ULTIMATE GOVERNANCE</p><h1>Управление и надзор</h1><p class="page-subtitle">Единые стандарты полномочий, независимого контроля и обязательного человеческого подтверждения.</p></div><span class="status-pill"><i></i> POLICY BLUEPRINT</span></div>
+          <div class="governance-grid"><article class="panel governance-feature"><span class="eyebrow">DECISION RIGHTS</span><h2>AI помогает. Человек отвечает.</h2><p>AI может сортировать, извлекать, сопоставлять и готовить черновики. Он не должен самостоятельно публиковать обвинения, раскрывать личности, связываться с третьими лицами или принимать решения с существенными последствиями.</p></article>
+            <div class="control-list">
+              <div><span>01</span><b>Разделение ролей</b><small>RBAC / ABAC и принцип минимальных привилегий</small></div>
+              <div><span>02</span><b>Человеческое подтверждение</b><small>Внешние и высокорисковые действия только после одобрения</small></div>
+              <div><span>03</span><b>Независимый надзор</b><small>Разделение операционного управления и контроля</small></div>
+              <div><span>04</span><b>Журналирование</b><small>Аудируемая история доступа, изменений и решений</small></div>
+              <div><span>05</span><b>Право на исправление</b><small>Ответ, апелляция и корректировка опубликованных материалов</small></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view-panel" data-panel="security">
+          <div class="page-heading"><div><p class="eyebrow">09 / SECURITY & CONTINUITY</p><h1>Безопасность и устойчивость</h1><p class="page-subtitle">Целевая архитектура защиты данных, идентификации, мониторинга и аварийного восстановления.</p></div><span class="status-pill"><i></i> NOT DEPLOYED</span></div>
+          <div class="security-grid">
+            <article class="security-card"><span class="security-index">01</span><svg><use href="#i-shield"/></svg><h3>Identity & Zero Trust</h3><p>MFA, изолированные роли, управление сессиями и минимальные привилегии.</p><b>NOT CONFIGURED</b></article>
+            <article class="security-card"><span class="security-index">02</span><svg><use href="#i-eye"/></svg><h3>Security Operations</h3><p>Мониторинг событий безопасности, управление уязвимостями и реагирование.</p><b>NOT CONNECTED</b></article>
+            <article class="security-card"><span class="security-index">03</span><svg><use href="#i-book"/></svg><h3>Protected Storage</h3><p>Шифрование, управление ключами, резервные копии и контроль доступа.</p><b>NOT DEPLOYED</b></article>
+            <article class="security-card"><span class="security-index">04</span><svg><use href="#i-globe"/></svg><h3>Continuity</h3><p>План восстановления, проверяемые резервные копии и региональная устойчивость.</p><b>NOT TESTED</b></article>
+          </div>
+          <div class="notice-line"><svg><use href="#i-shield"/></svg><span>Этот интерфейс не является защищённой системой. Не используйте его для хранения секретов, персональных данных или материалов расследований.</span></div>
+        </section>
+        <footer class="app-footer"><span>INEVITABLE / COMMAND INTELLIGENCE</span><span>TRUTH · JUSTICE · HUMANITY · ACCOUNTABILITY</span><a href="./index.html">PUBLIC WEBSITE ↗</a></footer>
+      </div>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head"><div><span class="eyebrow">LOCAL DEMONSTRATION</span><h2 id="modal-title">Новая запись</h2></div><button class="icon-button" id="modal-close" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+    <p class="modal-warning">Не вводите конфиденциальную информацию, персональные данные или сведения о частных лицах. Запись останется только в памяти этой вкладки и исчезнет после её закрытия.</p>
+    <form id="demo-form">
+      <label class="form-field"><span id="field-title-label">Название</span><input id="field-title" name="title" maxlength="100" required placeholder="Краткое название"></label>
+      <label class="form-field" id="field-secondary-wrap"><span id="field-secondary-label">Описание</span><textarea id="field-secondary" name="secondary" maxlength="300" rows="3" placeholder="Общественно значимый вопрос, без персональных данных"></textarea></label>
+      <label class="form-field" id="field-url-wrap" hidden><span>Публичный URL (HTTPS)</span><input id="field-url" name="url" type="url" placeholder="https://example.org/document"></label>
+      <div class="form-actions"><button type="button" class="secondary-button" id="modal-cancel">Отмена</button><button type="submit" class="primary-button">Сохранить черновик <svg><use href="#i-arrow"/></svg></button></div>
+    </form>
+  </section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
