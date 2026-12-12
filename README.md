@@ -2,19 +2,46 @@
 
 **Global Research & Public Interest Platform**
 
-INEVITABLE is an independent research-platform concept focused on evidence-led public-interest research, human rights, institutional accountability, and transparent methodology.
+INEVITABLE is a public-interest research platform concept built around evidence-led work, human rights, institutional accountability, transparent methodology, and independent review.
 
-## Project status
+## Current release
 
-This repository contains the public-facing website prototype. It is not a functioning investigative institution, legal service, emergency service, or secure whistleblower intake channel. Do not submit confidential, personal, or sensitive information through the demo website.
+The public site and the interactive Command Center prototype are deployed through GitHub Pages.
 
-## Website
+- Public website: `site/index.html`
+- Command Center prototype: `site/command-center.html`
+- Design system: Space Grotesk, Inter, IBM Plex Mono; Obsidian Crimson palette
+- Frontend: plain HTML, CSS, and JavaScript; no build step required
 
-The static website is in `site/` and is deployed to GitHub Pages using GitHub Actions.
+## Prototype features
+
+- Responsive public website and platform overview
+- Command Center navigation and workspace views
+- Local-only draft creation for sample cases, public source references, and monitoring rules
+- Conceptual knowledge graph with selectable nodes
+- Research verification workflow
+- Planned 15-agent role map
+- Governance, human approval, security, and continuity blueprints
+
+## Important limitations
+
+This is a **frontend prototype**, not an operational investigative institution or secure platform.
+
+- No backend API, database, authentication, or access-control enforcement is connected.
+- No AI agents or AI models are running.
+- No live source integrations or background monitoring are active.
+- Demo drafts exist only in the current browser tab and are not securely stored.
+- The website is not a legal service, emergency service, or protected whistleblower channel.
+
+Do not submit confidential information, personal data, credentials, or investigative materials through the prototype.
 
 ## Local preview
 
-Open `site/index.html` in a browser. The site uses plain HTML, CSS, and JavaScript with no build step or external runtime dependencies.
+Open `site/index.html` in a browser. Open `site/command-center.html` to preview the workspace.
+
+## Deployment
+
+GitHub Actions validates JavaScript syntax and local asset references, then publishes the repository to GitHub Pages.
 
 ## Principles
 
