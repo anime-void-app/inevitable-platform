@@ -18,11 +18,30 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: \${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Validate frontend
+        run: |
+          node --check site/assets/app.js
+          node --check site/assets/command-center.js
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path(".")
+          for page in Path("site").glob("*.html"):
+              source = page.read_text(encoding="utf-8")
+              for ref in re.findall(r'(?:href|src)="([^"]+)"', source):
+                  if ref.startswith(("#", "https://", "http://", "mailto:", "data:")):
+                      continue
+                  target = (page.parent / ref.split("#", 1)[0].split("?", 1)[0]).resolve()
+                  if not target.exists():
+                      raise SystemExit(f"Missing local asset: {page} -> {ref}")
+          print("Frontend syntax and local asset checks passed.")
+          PY
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
