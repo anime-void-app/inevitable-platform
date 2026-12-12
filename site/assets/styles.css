@@ -251,3 +251,169 @@ h1 em,h2 em{font-style:normal;color:#b33a50}
 @media(max-width:1050px){.platform-intro{gap:35px}.platform-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:780px){.platform-intro{grid-template-columns:1fr;gap:22px;margin-top:40px}.platform-intro-side{gap:18px}.platform-grid{grid-template-columns:repeat(2,1fr);margin-top:35px}.platform-card{min-height:260px}}
 @media(max-width:480px){.platform-grid{grid-template-columns:1fr}.platform-card{min-height:0;padding:19px}.platform-card p{min-height:0}.platform-symbol{margin:21px 0 14px}}
+
+
+/* INEVITABLE 0.3 — high-clarity typography, contrast and cinematic motion */
+:root{
+  --text:#f4eff0;
+  --muted:#c0b5ba;
+  --subtle:#96898f;
+  --line:rgba(226,210,216,.16);
+  --line-strong:rgba(226,210,216,.28);
+}
+body{
+  font-size:16px;
+  line-height:1.75;
+  background-color:#09090b;
+  background-image:
+    radial-gradient(ellipse at 78% 12%,rgba(118,22,43,.13),transparent 36%),
+    radial-gradient(ellipse at 12% 58%,rgba(95,20,37,.09),transparent 34%);
+  background-attachment:fixed;
+}
+.announcement{height:36px;font-size:10px;letter-spacing:.12em;color:#e0d4d8}
+.announcement-code{font-size:9px;color:#9b8c92}
+.nav-shell{height:82px}
+.brand-name{font-size:18px}
+.brand-name span{font-size:9px}
+.main-nav{gap:clamp(16px,2vw,30px)}
+.main-nav a{font-size:13px;color:#d0c6ca}
+.language-switch{font-size:11px}
+.nav-cta{font-size:12px;padding:12px 16px}
+.hero{min-height:720px}
+.eyebrow{font-size:10px;letter-spacing:.14em;color:#e0d1d6}
+.hero-lead{max-width:570px;font-size:17px;line-height:1.85;color:#d0c5c9}
+.button{min-height:52px;font-size:12px;letter-spacing:.04em}
+.hero-proof{font-size:12px;line-height:1.7;color:#c1b5ba}
+.visual-meta,.visual-caption{font-size:10px;color:#a89ba1}
+.visual-label{font-size:10px;padding:9px 12px;color:#e1d7da}
+.hero-bottomline{font-size:9px;color:#9c9095}
+.principle-track{font-size:11px}
+.section-kicker{font-size:10px;color:#aa9da3}
+.section-intro{font-size:16px;line-height:1.85;color:#c9bec2}
+.pillar-card,.focus-card,.platform-card{
+  border-color:rgba(225,207,214,.17);
+  box-shadow:0 16px 42px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.025);
+  backdrop-filter:blur(8px);
+}
+.pillar-card{padding:26px 24px 22px}
+.card-index{font-size:10px;color:#a89aa0}
+.pillar-icon{width:48px;height:48px}
+.pillar-card h3,.focus-card h3{font-size:22px}
+.pillar-card p,.focus-card p{font-size:14.5px;line-height:1.85;color:#c5babe}
+.card-foot{font-size:9px;color:#a2949a}
+.focus-toolbar{margin-top:42px}
+.focus-search{height:50px}
+.focus-search input{font-size:14px}
+.focus-search input::placeholder{color:#95878e}
+.mono-note{font-size:9px;color:#a2959b}
+.focus-card{min-height:260px;padding:25px}
+.focus-card-top{font-size:10px;color:#aa9ca2;margin-bottom:27px}
+.text-link{font-size:12px;color:#e08a98}
+.method-board,.governance-panel,.status-card{
+  box-shadow:0 24px 75px rgba(0,0,0,.28),0 0 36px rgba(120,25,45,.055);
+}
+.board-header{font-size:10px;color:#c1b3b9}
+.protocol-step{padding:20px 22px}
+.protocol-step h3{font-size:16px}
+.protocol-step p{font-size:13.5px;line-height:1.7;color:#c1b5ba}
+.step-number{font-size:13px}
+.step-state{font-size:9px}
+.board-footer{font-size:12px;line-height:1.6;color:#d0c5c9}
+.governance-copy>p:not(.eyebrow){font-size:15px;line-height:1.85;color:#c9bec2}
+.governance-list li{font-size:13px;padding:15px 0;color:#e0d7da}
+.governance-list li>span:first-child{font-size:10px}
+.status-card-top{font-size:10px}
+.status-chip{font-size:10px}
+.status-card>p{font-size:15px;line-height:1.85;color:#d0c5c9}
+.status-notice p{font-size:13px;line-height:1.8;color:#e0d2d7}
+.status-meta{font-size:9px;color:#a3959b}
+.closing>p:not(.eyebrow){font-size:15px;line-height:1.85;color:#c9bec2}
+.footer-main>p{font-size:12px;line-height:1.7;color:#a89ca1}
+.footer-bottom{font-size:9px;color:#8f8389}
+.toast{font-size:12px}
+.platform-number,.platform-card-foot{font-size:9px;color:#a99ba1}
+.platform-card{min-height:280px;padding:26px}
+.platform-symbol{width:48px;height:48px}
+.platform-card h3{font-size:21px}
+.platform-card p{font-size:14px;line-height:1.85;color:#c5babe;min-height:0}
+.platform-disclaimer{font-size:13px;line-height:1.8;color:#d0c4c9}
+.skip-link{font-size:14px}
+.site-header{background:rgba(8,7,9,.9);box-shadow:0 8px 34px rgba(0,0,0,.14)}
+.site-header.scrolled{box-shadow:0 14px 45px rgba(0,0,0,.42),0 1px 0 rgba(196,58,82,.12)}
+.hero-visual:before{animation:inevitableGlow 8s ease-in-out infinite}
+.globe-halo{animation:inevitableGlow 7s ease-in-out infinite}
+.status-pulse,.label-dot{animation:inevitablePulse 2.4s ease-in-out infinite}
+.pillar-card:before,.focus-card:before,.platform-card:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(112deg,transparent 0%,rgba(255,255,255,.035) 44%,transparent 62%);
+  transform:translateX(-130%);
+  transition:transform .85s ease;
+}
+.pillar-card:hover:before,.focus-card:hover:before,.platform-card:hover:before{transform:translateX(130%)}
+.pillar-card:hover,.focus-card:hover,.platform-card:hover{
+  border-color:rgba(211,77,101,.62);
+  box-shadow:0 22px 58px rgba(0,0,0,.34),0 0 28px rgba(166,44,65,.1);
+}
+.button-primary:hover{box-shadow:0 12px 38px rgba(153,27,54,.38),0 0 22px rgba(196,58,82,.16)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #e06a7d;outline-offset:3px}
+@keyframes inevitableGlow{0%,100%{opacity:.68;transform:scale(.97)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes inevitablePulse{0%,100%{opacity:.72;box-shadow:0 0 7px rgba(196,58,82,.55)}50%{opacity:1;box-shadow:0 0 16px rgba(196,58,82,.95)}}
+@media(max-width:1050px){
+  .main-nav a{font-size:12px}
+  .hero-lead{font-size:16px}
+  .pillar-card p,.focus-card p{font-size:14px}
+}
+@media(max-width:780px){
+  body{font-size:15.5px}
+  .announcement{height:34px;font-size:9px}
+  .nav-shell{height:72px}
+  .main-nav{top:72px}
+  .main-nav a{font-size:14px}
+  .hero{min-height:0;padding-top:76px;padding-bottom:78px}
+  .hero-lead{font-size:16px}
+  .hero-proof{font-size:12px}
+  .section-intro{font-size:15px}
+  .pillar-card{padding:20px;min-height:250px}
+  .pillar-card h3,.focus-card h3{font-size:20px}
+  .pillar-card p,.focus-card p,.platform-card p{font-size:14px}
+  .focus-card{padding:20px;min-height:245px}
+  .protocol-step p{font-size:13px}
+  .governance-list li{font-size:12px}
+  .status-card>p{font-size:14px}
+}
+@media(max-width:480px){
+  .announcement{font-size:8px;letter-spacing:.07em}
+  .brand-name{font-size:16px}
+  .hero{padding-top:62px}
+  .hero h1{font-size:clamp(38px,10vw,50px)}
+  .hero-lead{font-size:15px;line-height:1.8}
+  .hero-actions .button{font-size:11px}
+  .visual-meta,.visual-caption{font-size:8px}
+  .visual-label{font-size:8px;padding:6px 7px}
+  .section{padding-top:76px;padding-bottom:76px}
+  .section-kicker{font-size:8px}
+  .section-intro{font-size:14.5px}
+  .pillar-card{padding:17px;min-height:245px}
+  .pillar-card h3,.focus-card h3{font-size:19px}
+  .pillar-card p,.focus-card p,.platform-card p{font-size:13.5px;line-height:1.75}
+  .card-foot{font-size:8px}
+  .focus-card{padding:18px}
+  .protocol-step{padding:16px 14px}
+  .protocol-step h3{font-size:15px}
+  .protocol-step p{font-size:12px}
+  .board-header,.step-state{font-size:8px}
+  .governance-list li{font-size:11.5px}
+  .status-card{padding:18px}
+  .status-card>p{font-size:13.5px}
+  .status-notice p{font-size:12px}
+  .platform-card{padding:19px}
+  .platform-disclaimer{font-size:12px}
+  .footer-main>p{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-visual:before,.globe-halo,.status-pulse,.label-dot{animation:none!important}
+  .pillar-card:before,.focus-card:before,.platform-card:before{display:none!important}
+}
