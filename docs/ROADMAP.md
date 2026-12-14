@@ -48,5 +48,3 @@
 - Backup and recovery exercises.
 - User training, incident response, and public transparency process.
 - Limited pilot before wider deployment.
-
-[executed on device: SMK_DOMTIGO (26f0a9db-473e-4880-a51e-7e644784bc07)]

@@ -69,5 +69,3 @@ GitHub Actions validates JavaScript syntax and local asset references, then publ
 ## 8. Next architectural boundary
 
 The next major release should introduce a backend API and identity layer before any confidential, multi-user, or cross-device workflow is enabled. The browser-local store should remain clearly labelled as a prototype mode until that boundary exists.
-
-[executed on device: SMK_DOMTIGO (26f0a9db-473e-4880-a51e-7e644784bc07)]

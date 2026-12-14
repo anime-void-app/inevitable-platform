@@ -74,5 +74,3 @@ Open `site/index.html` for the public site or `site/command-center.html` for the
 ## License
 
 All rights reserved unless a separate license is added.
-
-[executed on device: SMK_DOMTIGO (26f0a9db-473e-4880-a51e-7e644784bc07)]

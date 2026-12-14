@@ -164,5 +164,3 @@
   const getStorageMode = () => storageMode;
   window.InevitableStore = {init,getState,create,update,remove,importBackup,clearAll,exportBackup,getStorageMode};
 })();
-
-[executed on device: SMK_DOMTIGO (26f0a9db-473e-4880-a51e-7e644784bc07)]
