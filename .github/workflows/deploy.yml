@@ -27,6 +27,7 @@ jobs:
       - name: Validate frontend
         run: |
           node --check site/assets/app.js
+          node --check site/assets/store.js
           node --check site/assets/command-center.js
           python - <<'PY'
           from pathlib import Path
