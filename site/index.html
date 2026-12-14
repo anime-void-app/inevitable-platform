@@ -3,285 +3,215 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090b">
-  <meta name="description" content="INEVITABLE — концепция независимой международной исследовательской платформы. Истина, справедливость, права человека и институциональная ответственность.">
-  <meta property="og:title" content="INEVITABLE — Truth. Justice. Accountability.">
-  <meta property="og:description" content="Независимые исследования в общественных интересах. Доказательства важнее влияния.">
+  <meta name="theme-color" content="#090b0a">
+  <meta name="description" content="INEVITABLE — исследовательская OSINT-платформа для поиска, сопоставления и проверки информации из открытых источников.">
+  <meta property="og:title" content="INEVITABLE — Open Source Intelligence">
+  <meta property="og:description" content="Ищите факты. Находите связи. Проверяйте источники.">
   <meta property="og:type" content="website">
-  <title>INEVITABLE — Truth. Justice. Accountability.</title>
+  <title>INEVITABLE — Open Source Intelligence</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/styles.css">
-  <script defer src="./assets/app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/styles.css?v=0.4.0">
+  <script defer src="./assets/app.js?v=0.4.0"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
-  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="icon-eye" viewBox="0 0 64 40"><path d="M3 20S13 4 32 4s29 16 29 16S51 36 32 36 3 20 3 20Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="32" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="32" cy="20" r="3.2" fill="currentColor"/><path d="M32 1v5M32 34v5M1 20h5M58 20h5" stroke="currentColor" stroke-width="1" opacity=".55"/></symbol>
-    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m8.5 12 2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="icon-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5" cy="18" r="2.3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="19" cy="18" r="2.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m10.8 7-4.5 8.8M13.2 7l4.5 8.8M7.4 18h9.2" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
-    <symbol id="icon-scale" viewBox="0 0 24 24"><path d="M12 3v17M6 7h12M4 20h16M7 7l-4 7h8L7 7Zm10 0-4 7h8l-4-7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
-    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  </svg>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <div class="scanline-layer" aria-hidden="true"></div>
 
-  <div class="announcement">
-    <span class="status-pulse"></span>
-    <span data-i18n="announcement">НЕЗАВИСИМЫЕ ИССЛЕДОВАНИЯ · ОБЩЕСТВЕННЫЙ ИНТЕРЕС · ПОДОТЧЁТНОСТЬ</span>
-    <span class="announcement-code">EST. / IN DEVELOPMENT</span>
+  <div class="topline">
+    <div class="topline-left"><span class="live-dot"></span><span data-i18n="topline">ПУБЛИЧНЫЙ ИНТЕРФЕЙС / ИССЛЕДОВАТЕЛЬСКАЯ СИСТЕМА</span></div>
+    <div class="topline-right"><span>BUILD 0.4.0</span><span class="topline-divider">/</span><span data-i18n="toplineStatus">КОНЦЕПТ · В РАЗРАБОТКЕ</span></div>
   </div>
 
-  <header class="site-header" id="top">
-    <div class="nav-shell">
-      <a class="brand" href="#top" aria-label="INEVITABLE — главная">
-        <span class="brand-mark"><svg viewBox="0 0 64 40"><use href="#icon-eye"/></svg><i></i></span>
-        <span class="brand-name">INEVITABLE<span>GLOBAL RESEARCH</span></span>
-      </a>
-      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
-        <a href="#mission" data-i18n="navMission">Миссия</a>
-        <a href="#focus" data-i18n="navFocus">Направления</a>
-        <a href="#method" data-i18n="navMethod">Методология</a>
-        <a href="#governance" data-i18n="navGovernance">Надзор</a>
-        <a href="./command-center.html" data-i18n="navCommand">Командный центр</a>
-        <a href="#about" data-i18n="navAbout">О проекте</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="language-switch" type="button" data-lang-toggle aria-label="Switch language">EN</button>
-        <a class="nav-cta" href="./command-center.html"><span data-i18n="navCta">Открыть систему</span><svg><use href="#icon-arrow"/></svg></a>
-        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
-      </div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="INEVITABLE">
+      <span class="brand-eye" aria-hidden="true">
+        <svg viewBox="0 0 64 42"><path d="M3 21S13 5 32 5s29 16 29 16S51 37 32 37 3 21 3 21Z"/><circle cx="32" cy="21" r="9"/><circle class="eye-core" cx="32" cy="21" r="3"/><path class="eye-cross" d="M32 0v7M32 35v7M0 21h7M57 21h7"/></svg>
+      </span>
+      <span class="brand-word">INEVITABLE<span>OPEN SOURCE INTELLIGENCE</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="#system" data-i18n="navSystem">СИСТЕМА</a>
+      <a href="#workspace" data-i18n="navWorkspace">ИНСТРУМЕНТЫ</a>
+      <a href="#method" data-i18n="navMethod">МЕТОД</a>
+      <a href="#status" data-i18n="navStatus">СТАТУС</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-switch" type="button" data-lang-toggle>EN</button>
+      <a class="nav-enter" href="./command-center.html"><span data-i18n="navEnter">ВОЙТИ В WORKSPACE</span><span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><i></i><i></i></button>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="hero section-wrap">
-      <div class="hero-grid"></div>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-rail"><span>FIELD NOTES / 001</span><span class="rail-line"></span><span>51°30'26.4"N</span><span>00°07'39.0"W</span></div>
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="heroEyebrow">НЕЗАВИСИМАЯ ИССЛЕДОВАТЕЛЬСКАЯ ПЛАТФОРМА</span></div>
-        <h1 data-i18n="heroTitle">ИСТИНА НЕ ДОЛЖНА<br><em>ЗАВИСЕТЬ ОТ ВЛИЯНИЯ.</em></h1>
-        <p class="hero-lead" data-i18n="heroLead">Исследования в общественных интересах. Проверяемые факты. Защита человеческого достоинства. Ответственность без исключений.</p>
+        <div class="eyebrow"><span class="eyebrow-mark"></span><span data-i18n="heroEyebrow">OPEN SOURCE INTELLIGENCE PLATFORM</span></div>
+        <h1 class="hero-title" data-i18n="heroTitle">У КАЖДОГО<br><span>СЛЕДА ЕСТЬ</span><br>ИСТОРИЯ<span class="title-period">.</span></h1>
+        <p class="hero-description" data-i18n="heroDescription">INEVITABLE — исследовательская OSINT-платформа для поиска, сопоставления и проверки информации из открытых источников. От первого сигнала до структурированного досье.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#mission"><span data-i18n="heroPrimary">Изучить миссию</span><svg><use href="#icon-arrow"/></svg></a>
-          <a class="button button-quiet" href="./command-center.html"><span data-i18n="heroSecondary">Открыть платформу</span><span class="button-play">↘</span></a>
+          <a class="button button-primary" href="./command-center.html"><span data-i18n="heroPrimary">ОТКРЫТЬ WORKSPACE</span><span>↗</span></a>
+          <a class="button button-secondary" href="#system"><span data-i18n="heroSecondary">ИЗУЧИТЬ ВОЗМОЖНОСТИ</span><span>↓</span></a>
         </div>
-        <div class="hero-proof">
-          <span class="proof-icon"><svg><use href="#icon-shield"/></svg></span>
-          <span data-i18n="heroProof">Доказательства важнее предположений. Права человека важнее результата.</span>
+        <div class="hero-footnote"><span>01</span><span data-i18n="heroFootnote">ПОИСК · СВЯЗИ · ПРОВЕРКА · АНАЛИЗ</span></div>
+      </div>
+
+      <div class="terminal-scene" aria-label="Демонстрация интерфейса системы">
+        <div class="terminal-frame">
+          <div class="terminal-top">
+            <div class="terminal-controls"><i></i><i></i><i></i></div>
+            <span>INEVITABLE // SYSTEM CONSOLE</span>
+            <span class="terminal-top-code">TTY:01</span>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-path">root@inevitable <span>~</span> /system/overview</div>
+            <div class="terminal-rule"></div>
+            <div class="boot-lines">
+              <p><b>[ OK ]</b> <span data-i18n="bootOne">ИНИЦИАЛИЗАЦИЯ ИНТЕРФЕЙСА</span></p>
+              <p><b>[ OK ]</b> <span data-i18n="bootTwo">МОДУЛЬ УПРАВЛЕНИЯ ДЕЛАМИ</span></p>
+              <p><b>[ OK ]</b> <span data-i18n="bootThree">РЕЕСТР ИСТОЧНИКОВ</span></p>
+              <p><b>[ -- ]</b> <span data-i18n="bootFour">ПОДКЛЮЧЕНИЕ ЖИВЫХ ИНДЕКСОВ</span></p>
+            </div>
+            <div class="terminal-rule"></div>
+            <div class="terminal-readout">
+              <div><span>WORKSPACE</span><b>DEMO MODE</b></div>
+              <div><span>LIVE SOURCES</span><b class="state-off">NOT CONNECTED</b></div>
+              <div><span>CASE ENGINE</span><b>PROTOTYPE</b></div>
+            </div>
+            <div class="terminal-command"><span>inevitable@local:~$</span><i></i></div>
+            <div class="terminal-stamp">NO SIGNAL IS A CONCLUSION.<br>IT IS A REASON TO INVESTIGATE.</div>
+          </div>
+          <div class="terminal-bottom"><span>SECURE WORKSPACE PREVIEW</span><span>LOCAL SESSION / 00:00:01</span></div>
         </div>
+        <div class="scene-note note-top"><span class="note-cross">+</span> FIG. 01 — SYSTEM VIEW</div>
+        <div class="scene-note note-bottom">SIGNAL / SOURCE / CONTEXT</div>
+        <div class="scene-index">INEVITABLE<span>001—A</span></div>
       </div>
-
-      <div class="hero-visual" aria-label="Абстрактная визуализация глобальной исследовательской сети">
-        <div class="visual-corner corner-tl"></div><div class="visual-corner corner-tr"></div><div class="visual-corner corner-bl"></div><div class="visual-corner corner-br"></div>
-        <div class="visual-meta"><span>FIG. 001 / GLOBAL FIELD</span><span>52° 22' N — 04° 54' E</span></div>
-        <div class="globe-halo"></div>
-        <svg class="globe-art" viewBox="0 0 620 620" role="img" aria-label="Абстрактная сетка глобуса">
-          <defs>
-            <radialGradient id="globeFill"><stop offset="0" stop-color="#6e1827" stop-opacity=".2"/><stop offset=".68" stop-color="#171317" stop-opacity=".08"/><stop offset="1" stop-color="#08080a" stop-opacity="0"/></radialGradient>
-            <linearGradient id="globeStroke" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#d8c6c6" stop-opacity=".55"/><stop offset=".5" stop-color="#9d263b" stop-opacity=".7"/><stop offset="1" stop-color="#d8c6c6" stop-opacity=".16"/></linearGradient>
-            <clipPath id="globeClip"><circle cx="310" cy="310" r="224"/></clipPath>
-          </defs>
-          <circle cx="310" cy="310" r="224" fill="url(#globeFill)" stroke="url(#globeStroke)" stroke-width="1.2"/>
-          <g clip-path="url(#globeClip)" fill="none" stroke="#b9aeb1" stroke-opacity=".22" stroke-width="1">
-            <ellipse cx="310" cy="310" rx="224" ry="78"/><ellipse cx="310" cy="310" rx="224" ry="145"/><ellipse cx="310" cy="310" rx="224" ry="196"/>
-            <ellipse cx="310" cy="310" rx="78" ry="224"/><ellipse cx="310" cy="310" rx="145" ry="224"/><ellipse cx="310" cy="310" rx="196" ry="224"/>
-            <path d="M86 310h448M102 220h416M102 400h416M310 86v448"/>
-            <path d="M135 145 485 475M485 145 135 475" stroke-opacity=".12"/>
-          </g>
-          <g clip-path="url(#globeClip)" fill="#a62c41" fill-opacity=".12" stroke="#c45b69" stroke-opacity=".45" stroke-width="1.2">
-            <path d="m190 190 27-21 34 8 20 24-13 18-31 4-12 25-26-8-18-26 8-24Z"/>
-            <path d="m269 263 28-14 37 10 15 26-9 24-22 8-7 32-19 27-20-24 2-36-18-21Z"/>
-            <path d="m365 170 39-12 38 21 17 33-24 19-33-10-24 18-26-23Z"/>
-            <path d="m405 302 42-11 38 22-4 35-30 20-29-12-24-28Z"/>
-          </g>
-          <g fill="#e2c9ce">
-            <circle cx="217" cy="226" r="4"/><circle cx="331" cy="293" r="4"/><circle cx="423" cy="205" r="4"/><circle cx="447" cy="338" r="4"/>
-          </g>
-          <g fill="none" stroke="#b9364d" stroke-width="1.4" stroke-dasharray="4 7">
-            <path d="M217 226Q310 80 423 205"/><path d="M331 293Q500 300 447 338"/>
-          </g>
-          <circle cx="310" cy="310" r="258" fill="none" stroke="#a62c41" stroke-opacity=".18" stroke-dasharray="2 8"/>
-          <circle cx="310" cy="310" r="275" fill="none" stroke="#d7c8ca" stroke-opacity=".09"/>
-        </svg>
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="visual-label label-a"><span class="label-dot"></span><span>VERIFICATION</span><b>01</b></div>
-        <div class="visual-label label-b"><span class="label-dot"></span><span>INDEPENDENCE</span><b>02</b></div>
-        <div class="visual-label label-c"><span class="label-dot"></span><span>ACCOUNTABILITY</span><b>03</b></div>
-        <div class="visual-caption"><span>INEVITABLE / SYSTEM OVERVIEW</span><span>01 — 04</span></div>
-      </div>
-      <div class="hero-bottomline"><span>TRUTH / JUSTICE / HUMANITY / ACCOUNTABILITY</span><span>SCROLL TO EXPLORE <i>↓</i></span></div>
+      <div class="hero-bottom"><span>INDEPENDENT RESEARCH / OPEN SOURCES / DOCUMENTED EVIDENCE</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
     </section>
 
-    <section class="principles-strip" aria-label="Принципы">
-      <div class="principle-track">
-        <span>JUSTICE ABOVE ALL</span><b>✳</b><span>TRUTH ABOVE ALL</span><b>✳</b><span>HUMANITY ABOVE ALL</span><b>✳</b><span>GLOBAL ACCOUNTABILITY</span><b>✳</b><span>JUSTICE ABOVE ALL</span><b>✳</b><span>TRUTH ABOVE ALL</span><b>✳</b>
-      </div>
-    </section>
+    <div class="ticker" aria-label="Принципы работы"><div class="ticker-track">
+      <span>FIND THE SIGNAL</span><i>✳</i><span>TRACE THE CONNECTION</span><i>✳</i><span>VERIFY THE SOURCE</span><i>✳</i><span>DOCUMENT THE RESULT</span><i>✳</i>
+      <span>FIND THE SIGNAL</span><i>✳</i><span>TRACE THE CONNECTION</span><i>✳</i><span>VERIFY THE SOURCE</span><i>✳</i><span>DOCUMENT THE RESULT</span><i>✳</i>
+    </div></div>
 
-    <section class="section section-mission section-wrap" id="mission">
-      <div class="section-kicker"><span>01 / THE DOCTRINE</span><span data-i18n="missionKicker">ОСНОВОПОЛАГАЮЩИЕ ПРИНЦИПЫ</span></div>
-      <div class="section-heading split-heading">
-        <div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="missionEyebrow">НАША МИССИЯ</span></p><h2 data-i18n="missionTitle">НЕ ВЛИЯНИЕ.<br><em>А ДОКАЗАТЕЛЬСТВА.</em></h2></div>
-        <p class="section-intro" data-i18n="missionIntro">INEVITABLE проектируется как независимая исследовательская платформа для работы с общественно значимыми вопросами. Её легитимность должна опираться на проверяемые методы, уважение к человеку и подотчётность.</p>
-      </div>
-      <div class="pillar-grid">
-        <article class="pillar-card reveal">
-          <div class="card-index">01 / PRINCIPLE</div><div class="pillar-icon"><svg><use href="#icon-scale"/></svg></div>
-          <h3 data-i18n="pillarJustice">Справедливость</h3><p data-i18n="pillarJusticeText">Равное отношение к людям независимо от их статуса, ресурсов, влияния или положения.</p><span class="card-foot">JUSTICE ABOVE ALL</span>
-        </article>
-        <article class="pillar-card reveal">
-          <div class="card-index">02 / PRINCIPLE</div><div class="pillar-icon"><svg><use href="#icon-search"/></svg></div>
-          <h3 data-i18n="pillarTruth">Истина</h3><p data-i18n="pillarTruthText">Факты, источники и доказательства важнее предположений, эмоций и заранее выбранных выводов.</p><span class="card-foot">TRUTH ABOVE ALL</span>
-        </article>
-        <article class="pillar-card reveal">
-          <div class="card-index">03 / PRINCIPLE</div><div class="pillar-icon"><svg><use href="#icon-shield"/></svg></div>
-          <h3 data-i18n="pillarHumanity">Человечность</h3><p data-i18n="pillarHumanityText">Достоинство, права, безопасность и частная жизнь человека не могут быть разменной монетой.</p><span class="card-foot">HUMANITY ABOVE ALL</span>
-        </article>
-        <article class="pillar-card reveal">
-          <div class="card-index">04 / PRINCIPLE</div><div class="pillar-icon"><svg><use href="#icon-network"/></svg></div>
-          <h3 data-i18n="pillarAccountability">Подотчётность</h3><p data-i18n="pillarAccountabilityText">Ни один институт, руководитель или алгоритм не должен находиться вне независимой проверки.</p><span class="card-foot">GLOBAL ACCOUNTABILITY</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="section section-focus section-wrap" id="focus">
-      <div class="section-kicker"><span>02 / AREAS OF WORK</span><span data-i18n="focusKicker">НАПРАВЛЕНИЯ ДЕЯТЕЛЬНОСТИ</span></div>
+    <section class="section system-section" id="system">
+      <div class="section-marker"><span>01 / WHAT IT DOES</span><span data-i18n="systemMarker">ВОЗМОЖНОСТИ ПЛАТФОРМЫ</span></div>
       <div class="section-heading">
-        <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="focusEyebrow">ОБЛАСТИ ИССЛЕДОВАНИЙ</span></p>
-        <h2 data-i18n="focusTitle">СЛОЖНЫЕ ВОПРОСЫ.<br><em>ОТВЕТСТВЕННЫЙ ПОДХОД.</em></h2>
-        <p class="section-intro" data-i18n="focusIntro">Направления, в которых качественное исследование, аккуратная проверка и независимая экспертиза могут служить общественным интересам.</p>
+        <div><p class="eyebrow"><span class="eyebrow-mark"></span><span data-i18n="systemEyebrow">НЕ ЕЩЁ ОДИН ПОИСКОВИК</span></p><h2 data-i18n="systemTitle">ПОИСК — ЭТО<br><em>ТОЛЬКО НАЧАЛО.</em></h2></div>
+        <p class="section-intro" data-i18n="systemIntro">Платформа объединяет инструменты, которые превращают разрозненные открытые сведения в понятную исследовательскую картину: с контекстом, связями, источниками и историей проверки.</p>
       </div>
-      <div class="focus-toolbar">
-        <div class="focus-search"><svg><use href="#icon-search"/></svg><input id="focus-search" type="search" placeholder="Найти направление..." aria-label="Поиск по направлениям" data-placeholder-ru="Найти направление..." data-placeholder-en="Search focus areas..."></div>
-        <span class="mono-note" data-i18n="focusDemo">КАТАЛОГ НАПРАВЛЕНИЙ / КОНЦЕПЦИЯ</span>
-      </div>
-      <div class="focus-grid" id="focus-grid">
-        <article class="focus-card reveal" data-search="права человека human rights">
-          <div class="focus-card-top"><span>AREA / 01</span><svg><use href="#icon-shield"/></svg></div><h3 data-i18n="focusHuman">Права человека</h3><p data-i18n="focusHumanText">Исследования нарушений прав, защита достоинства и анализ общественно значимых проблем.</p><a href="#method" class="text-link"><span data-i18n="learnApproach">Изучить подход</span><svg><use href="#icon-arrow"/></svg></a>
+      <div class="module-list">
+        <article class="module-row">
+          <div class="module-number">01</div><div class="module-icon"><svg viewBox="0 0 32 32"><circle cx="13" cy="13" r="8"/><path d="m19 19 9 9M9 13h8M13 9v8"/></svg></div>
+          <div class="module-name"><h3 data-i18n="moduleSearch">Глобальный поиск</h3><span>GLOBAL SEARCH / SOURCE DISCOVERY</span></div>
+          <p data-i18n="moduleSearchText">Поиск по разрешённым публичным источникам, документам, реестрам, публикациям и архивам.</p><span class="module-arrow">↗</span>
         </article>
-        <article class="focus-card reveal" data-search="корпоративная аналитика corporate intelligence">
-          <div class="focus-card-top"><span>AREA / 02</span><svg><use href="#icon-network"/></svg></div><h3 data-i18n="focusCorporate">Корпоративная аналитика</h3><p data-i18n="focusCorporateText">Исследование публичных корпоративных данных, структуры собственности и институциональных связей.</p><a href="#method" class="text-link"><span data-i18n="learnApproach">Изучить подход</span><svg><use href="#icon-arrow"/></svg></a>
+        <article class="module-row">
+          <div class="module-number">02</div><div class="module-icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="6" r="3"/><circle cx="6" cy="25" r="3"/><circle cx="26" cy="25" r="3"/><path d="m14.5 8.5-7 13M17.5 8.5l7 13M9 25h14"/></svg></div>
+          <div class="module-name"><h3 data-i18n="moduleGraph">Граф связей</h3><span>ENTITY / RELATIONSHIP GRAPH</span></div>
+          <p data-i18n="moduleGraphText">Сопоставление людей, компаний, доменов, документов и событий на одной интерактивной схеме.</p><span class="module-arrow">↗</span>
         </article>
-        <article class="focus-card reveal" data-search="финансовая аналитика financial analysis">
-          <div class="focus-card-top"><span>AREA / 03</span><svg><use href="#icon-search"/></svg></div><h3 data-i18n="focusFinancial">Финансовая аналитика</h3><p data-i18n="focusFinancialText">Анализ законно доступной финансовой информации и проверка документированных утверждений.</p><a href="#method" class="text-link"><span data-i18n="learnApproach">Изучить подход</span><svg><use href="#icon-arrow"/></svg></a>
+        <article class="module-row">
+          <div class="module-number">03</div><div class="module-icon"><svg viewBox="0 0 32 32"><path d="M7 4h13l6 6v18H7zM20 4v7h6M11 16h11M11 21h11"/><path d="m11 10 2 2 4-4"/></svg></div>
+          <div class="module-name"><h3 data-i18n="moduleVerify">Проверка источников</h3><span>PROVENANCE / VERIFICATION</span></div>
+          <p data-i18n="moduleVerifyText">Фиксация происхождения материалов, перекрёстная проверка утверждений и документирование сомнений.</p><span class="module-arrow">↗</span>
         </article>
-        <article class="focus-card reveal" data-search="право regulation law">
-          <div class="focus-card-top"><span>AREA / 04</span><svg><use href="#icon-book"/></svg></div><h3 data-i18n="focusLegal">Право и регулирование</h3><p data-i18n="focusLegalText">Сопоставление законодательства, официальных документов и правоприменительной практики.</p><a href="#method" class="text-link"><span data-i18n="learnApproach">Изучить подход</span><svg><use href="#icon-arrow"/></svg></a>
+        <article class="module-row">
+          <div class="module-number">04</div><div class="module-icon"><svg viewBox="0 0 32 32"><path d="M4 26h24M7 22V10M13 22V5M19 22v-8M25 22V8"/><path d="m5 7 8-4 6 6 8-5"/></svg></div>
+          <div class="module-name"><h3 data-i18n="moduleDossier">Аналитические досье</h3><span>CASE FILES / REPORTS</span></div>
+          <p data-i18n="moduleDossierText">Единое пространство для документов, заметок, хронологий, карт, выводов и экспертной оценки.</p><span class="module-arrow">↗</span>
         </article>
-        <article class="focus-card reveal" data-search="цифровая криминалистика digital forensics">
-          <div class="focus-card-top"><span>AREA / 05</span><svg><use href="#icon-eye"/></svg></div><h3 data-i18n="focusForensic">Цифровая экспертиза</h3><p data-i18n="focusForensicText">Методичная работа с цифровыми материалами, происхождением данных и их целостностью.</p><a href="#method" class="text-link"><span data-i18n="learnApproach">Изучить подход</span><svg><use href="#icon-arrow"/></svg></a>
-        </article>
-        <article class="focus-card reveal" data-search="общественные интересы public interest research">
-          <div class="focus-card-top"><span>AREA / 06</span><svg><use href="#icon-globe"/></svg></div><h3 data-i18n="focusPublic">Общественные интересы</h3><p data-i18n="focusPublicText">Исследования системных проблем, общественных институтов и механизмов ответственности.</p><a href="#method" class="text-link"><span data-i18n="learnApproach">Изучить подход</span><svg><use href="#icon-arrow"/></svg></a>
-        </article>
-      </div>
-      <p class="empty-state" id="focus-empty" hidden data-i18n="noResults">По этому запросу ничего не найдено.</p>
-    </section>
-
-
-    <section class="section section-platform section-wrap" id="platform">
-      <div class="section-kicker"><span>03 / PLATFORM ARCHITECTURE</span><span data-i18n="platformKicker">АРХИТЕКТУРА ПЛАТФОРМЫ</span></div>
-      <div class="platform-intro">
-        <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="platformEyebrow">ЕДИНАЯ СРЕДА РАБОТЫ</span></p>
-          <h2 data-i18n="platformTitle">ОТ ИССЛЕДОВАНИЯ<br><em>К ПРОВЕРЯЕМОМУ РЕЗУЛЬТАТУ.</em></h2>
-        </div>
-        <div class="platform-intro-side">
-          <p class="section-intro" data-i18n="platformIntro">Единая архитектура для организации исследовательской работы: от постановки вопроса и работы с источниками до экспертной проверки, публикации и независимого надзора.</p>
-          <a class="button button-primary" href="./command-center.html"><span data-i18n="platformButton">Открыть Command Center</span><svg><use href="#icon-arrow"/></svg></a>
-        </div>
-      </div>
-      <div class="platform-grid">
-        <article class="platform-card reveal"><span class="platform-number">01 / INTELLIGENCE</span><div class="platform-symbol"><svg><use href="#icon-globe"/></svg></div><h3 data-i18n="platformIntelligence">Исследования и мониторинг</h3><p data-i18n="platformIntelligenceText">Поиск по разрешённым источникам, мониторинг официальных публикаций и аналитика с указанием происхождения данных.</p><span class="platform-card-foot">GLOBAL WATCH / SEARCH</span></article>
-        <article class="platform-card reveal"><span class="platform-number">02 / CASEWORK</span><div class="platform-symbol"><svg><use href="#icon-book"/></svg></div><h3 data-i18n="platformCases">Управление делами</h3><p data-i18n="platformCasesText">Структурирование исследовательских задач, хронологий, материалов, ролей и этапов независимой проверки.</p><span class="platform-card-foot">CASE LIFECYCLE / DOSSIER</span></article>
-        <article class="platform-card reveal"><span class="platform-number">03 / EVIDENCE</span><div class="platform-symbol"><svg><use href="#icon-shield"/></svg></div><h3 data-i18n="platformEvidence">Доказательства и проверка</h3><p data-i18n="platformEvidenceText">Происхождение, целостность, сопоставление источников, экспертная оценка и документирование ограничений.</p><span class="platform-card-foot">FORENSIC / VERIFICATION</span></article>
-        <article class="platform-card reveal"><span class="platform-number">04 / KNOWLEDGE</span><div class="platform-symbol"><svg><use href="#icon-network"/></svg></div><h3 data-i18n="platformKnowledge">Память и граф знаний</h3><p data-i18n="platformKnowledgeText">Связи между проверенными фактами, документами, темами и исследованиями с прозрачной историей изменений.</p><span class="platform-card-foot">LIVING KNOWLEDGE / GRAPH</span></article>
-        <article class="platform-card reveal"><span class="platform-number">05 / INSTITUTION</span><div class="platform-symbol"><svg><use href="#icon-scale"/></svg></div><h3 data-i18n="platformGovernance">Право и управление</h3><p data-i18n="platformGovernanceText">Юридическая оценка, права человека, конфликт интересов, контроль полномочий и обязательное человеческое утверждение.</p><span class="platform-card-foot">LEGAL / GOVERNANCE</span></article>
-        <article class="platform-card reveal"><span class="platform-number">06 / PUBLIC TRUST</span><div class="platform-symbol"><svg><use href="#icon-eye"/></svg></div><h3 data-i18n="platformTrust">Публичная подотчётность</h3><p data-i18n="platformTrustText">Редакционные стандарты, исправления, право на ответ, общественный контроль и независимый аудит.</p><span class="platform-card-foot">EDITORIAL / TRUST</span></article>
-      </div>
-      <div class="platform-disclaimer"><svg><use href="#icon-shield"/></svg><span data-i18n="platformDisclaimer">Командный центр сейчас является демонстрационным интерфейсом. Серверные интеграции, AI-агенты, защищённые каналы и реальные данные ещё не подключены.</span></div>
-    </section>
-
-    <section class="section section-method section-wrap" id="method">
-      <div class="section-kicker"><span>04 / THE METHOD</span><span data-i18n="methodKicker">МЕТОДОЛОГИЯ ИССЛЕДОВАНИЙ</span></div>
-      <div class="method-layout">
-        <div class="method-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="methodEyebrow">ОТ ИСТОЧНИКА К ВЫВОДУ</span></p>
-          <h2 data-i18n="methodTitle">НИ ОДИН ВЫВОД<br>НЕ ДОЛЖЕН БЫТЬ<br><em>СИЛЬНЕЕ ДОКАЗАТЕЛЬСТВ.</em></h2>
-          <p class="section-intro" data-i18n="methodIntro">Каждое исследование должно оставлять проверяемый след: от происхождения материала до ограничений итогового заключения. Автоматизация помогает анализировать, но не заменяет профессиональное суждение.</p>
-          <a class="button button-outline" href="#governance"><span data-i18n="methodButton">Принципы контроля</span><svg><use href="#icon-arrow"/></svg></a>
-        </div>
-        <div class="method-board reveal">
-          <div class="board-header"><span>RESEARCH PROTOCOL / 5 STEPS</span><span class="board-status"><i></i> FRAMEWORK</span></div>
-          <div class="protocol-step"><span class="step-number">01</span><div><h3 data-i18n="stepSource">Источник</h3><p data-i18n="stepSourceText">Происхождение, законность доступа и контекст материала.</p></div><span class="step-state">SOURCE</span></div>
-          <div class="protocol-step"><span class="step-number">02</span><div><h3 data-i18n="stepVerify">Проверка</h3><p data-i18n="stepVerifyText">Подтверждение фактов независимыми источниками.</p></div><span class="step-state">VERIFY</span></div>
-          <div class="protocol-step"><span class="step-number">03</span><div><h3 data-i18n="stepAnalyze">Анализ</h3><p data-i18n="stepAnalyzeText">Сопоставление данных, альтернатив и неопределённости.</p></div><span class="step-state">ANALYZE</span></div>
-          <div class="protocol-step"><span class="step-number">04</span><div><h3 data-i18n="stepReview">Независимая экспертиза</h3><p data-i18n="stepReviewText">Проверка аргументации, ограничений и возможных ошибок.</p></div><span class="step-state">REVIEW</span></div>
-          <div class="protocol-step"><span class="step-number">05</span><div><h3 data-i18n="stepPublish">Публикация</h3><p data-i18n="stepPublishText">Человеческое утверждение, ясные выводы и исправления.</p></div><span class="step-state">PUBLISH</span></div>
-          <div class="board-footer"><svg><use href="#icon-shield"/></svg><span data-i18n="boardFooter">Каждый этап документируется. Ни один этап не отменяет права человека.</span></div>
-        </div>
       </div>
     </section>
 
-    <section class="section section-governance section-wrap" id="governance">
-      <div class="section-kicker"><span>05 / ACCOUNTABILITY</span><span data-i18n="govKicker">НЕЗАВИСИМЫЙ НАДЗОР</span></div>
-      <div class="governance-panel">
-        <div class="governance-visual">
-          <div class="governance-ring ring-outer"></div><div class="governance-ring ring-inner"></div>
-          <div class="governance-emblem"><svg viewBox="0 0 64 40"><use href="#icon-eye"/></svg><span>INDEPENDENT<br>OVERSIGHT</span></div>
-          <div class="ring-point point-one"></div><div class="ring-point point-two"></div><div class="ring-point point-three"></div>
-          <span class="visual-index">GOV / 004</span>
+    <section class="workspace-section" id="workspace">
+      <div class="section-marker"><span>02 / INSIDE THE WORKSPACE</span><span data-i18n="workspaceMarker">РАБОЧАЯ СРЕДА</span></div>
+      <div class="workspace-heading"><p class="eyebrow"><span class="eyebrow-mark"></span><span data-i18n="workspaceEyebrow">ОТКРЫТЫЕ ДАННЫЕ. СТРУКТУРИРОВАННЫЙ АНАЛИЗ.</span></p><h2 data-i18n="workspaceTitle">ОДНО ДЕЛО.<br><em>ВСЯ КАРТИНА.</em></h2></div>
+      <div class="workspace-preview">
+        <div class="preview-sidebar">
+          <div class="preview-brand"><span class="mini-eye">◉</span> INEVITABLE</div>
+          <div class="preview-label">WORKSPACE / DEMO</div>
+          <div class="preview-nav active"><span>⌕</span> <b data-i18n="previewOverview">Обзор дела</b><i>01</i></div>
+          <div class="preview-nav"><span>⌗</span> <b data-i18n="previewSources">Источники</b><i>08</i></div>
+          <div class="preview-nav"><span>⌘</span> <b data-i18n="previewRelations">Связи</b><i>12</i></div>
+          <div class="preview-nav"><span>▤</span> <b data-i18n="previewTimeline">Хронология</b><i>06</i></div>
+          <div class="preview-nav"><span>◫</span> <b data-i18n="previewEvidence">Материалы</b><i>04</i></div>
+          <div class="preview-sidebar-foot">LOCAL DEMO / NOT LIVE</div>
         </div>
-        <div class="governance-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="govEyebrow">ПРОВЕРКА НАЧИНАЕТСЯ С СЕБЯ</span></p>
-          <h2 data-i18n="govTitle">НИКТО<br><em>НЕ ВЫШЕ ПРАВИЛ.</em></h2>
-          <p data-i18n="govText">Независимость должна быть не лозунгом, а устройством системы. Руководство, исследователи и AI-инструменты подлежат проверке по единым правилам.</p>
-          <ul class="governance-list">
-            <li><span>01</span><span data-i18n="govItem1">Независимый надзор и аудит</span><b>↗</b></li>
-            <li><span>02</span><span data-i18n="govItem2">Человеческое утверждение внешних действий</span><b>↗</b></li>
-            <li><span>03</span><span data-i18n="govItem3">Контроль конфликтов интересов</span><b>↗</b></li>
-            <li><span>04</span><span data-i18n="govItem4">Исправление ошибок и право на ответ</span><b>↗</b></li>
-          </ul>
+        <div class="preview-main">
+          <div class="preview-toolbar"><span>CASE / <b>DEMO-001</b></span><span class="preview-state"><i></i> <span data-i18n="previewState">ПРИМЕР ИНТЕРФЕЙСА</span></span></div>
+          <div class="preview-title"><div><span class="preview-kicker">RESEARCH FILE / 001</span><h3 data-i18n="previewCaseTitle">Исследовательское дело</h3><p data-i18n="previewCaseSub">Демонстрационные данные. Не реальное расследование.</p></div><span class="preview-case-mark">01<span>/04</span></span></div>
+          <div class="preview-content-grid">
+            <div class="preview-panel source-panel">
+              <div class="preview-panel-head"><span data-i18n="previewSourceTitle">РЕЕСТР ИСТОЧНИКОВ</span><span>08 ITEMS</span></div>
+              <div class="source-line"><i class="source-type">DOC</i><div><b>registry_extract.pdf</b><small>PUBLIC RECORD / 12.12.26</small></div><em>VERIFIED</em></div>
+              <div class="source-line"><i class="source-type">WEB</i><div><b>official-publication.gov</b><small>OFFICIAL WEBSITE / 11.12.26</small></div><em>CAPTURED</em></div>
+              <div class="source-line"><i class="source-type">ARC</i><div><b>archive_snapshot.warc</b><small>WEB ARCHIVE / 09.12.26</small></div><em>REVIEW</em></div>
+              <div class="source-line"><i class="source-type">PDF</i><div><b>annual_report_2025.pdf</b><small>PUBLIC DOCUMENT / 04.12.26</small></div><em>CAPTURED</em></div>
+              <div class="preview-footnote" data-i18n="previewSourceFoot">Синтетические записи для демонстрации интерфейса.</div>
+            </div>
+            <div class="preview-panel graph-panel">
+              <div class="preview-panel-head"><span data-i18n="previewGraphTitle">СВЯЗИ ОБЪЕКТОВ</span><span>GRAPH / 2D</span></div>
+              <svg class="mini-graph" viewBox="0 0 340 220" role="img" aria-label="Демонстрационный граф связей">
+                <g class="graph-links"><path d="M170 105 74 52M170 105 273 48M170 105 78 174M170 105 274 174M74 52 273 48M78 174 274 174"/></g>
+                <g class="graph-nodes"><circle cx="170" cy="105" r="28" class="node-core"/><circle cx="74" cy="52" r="18"/><circle cx="273" cy="48" r="18"/><circle cx="78" cy="174" r="18"/><circle cx="274" cy="174" r="18"/></g>
+                <g class="graph-labels"><text x="170" y="109" text-anchor="middle">CASE</text><text x="74" y="56" text-anchor="middle">ORG</text><text x="273" y="52" text-anchor="middle">WEB</text><text x="78" y="178" text-anchor="middle">DOC</text><text x="274" y="178" text-anchor="middle">EVT</text></g>
+              </svg>
+              <div class="graph-legend"><span><i></i> ENTITY</span><span><i></i> RELATION</span><span><i></i> CASE</span></div>
+            </div>
+          </div>
         </div>
+      </div>
+      <p class="workspace-disclaimer" data-i18n="workspaceDisclaimer">Это визуальный прототип рабочего пространства. Показанные записи синтетические; реальные источники и серверная обработка пока не подключены.</p>
+    </section>
+
+    <section class="section method-section" id="method">
+      <div class="section-marker"><span>03 / RESEARCH METHOD</span><span data-i18n="methodMarker">МЕТОДОЛОГИЯ</span></div>
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="eyebrow-mark"></span><span data-i18n="methodEyebrow">ОТ ВОПРОСА К РЕЗУЛЬТАТУ</span></p><h2 data-i18n="methodTitle">НЕ ВЕРЬТЕ<br><em>ИНТЕРФЕЙСУ.</em><br>ПРОВЕРЯЙТЕ ДАННЫЕ.</h2></div>
+        <p class="section-intro" data-i18n="methodIntro">Каждое исследование должно оставлять проверяемый след: от того, где найден материал, до того, почему ему можно или нельзя доверять. Система помогает анализировать, но не подменяет человеческое суждение.</p>
+      </div>
+      <div class="method-steps">
+        <div class="method-step"><span>01</span><b data-i18n="stepOne">НАЙТИ</b><p data-i18n="stepOneText">Обнаружить открытый источник и зафиксировать контекст.</p></div>
+        <div class="method-step"><span>02</span><b data-i18n="stepTwo">СОБРАТЬ</b><p data-i18n="stepTwoText">Сохранить документ, ссылку и дату получения.</p></div>
+        <div class="method-step"><span>03</span><b data-i18n="stepThree">СОПОСТАВИТЬ</b><p data-i18n="stepThreeText">Найти независимые подтверждения и противоречия.</p></div>
+        <div class="method-step"><span>04</span><b data-i18n="stepFour">ПРОВЕРИТЬ</b><p data-i18n="stepFourText">Оценить происхождение, надёжность и ограничения.</p></div>
+        <div class="method-step"><span>05</span><b data-i18n="stepFive">ОФОРМИТЬ</b><p data-i18n="stepFiveText">Подготовить вывод с доказательствами и оговорками.</p></div>
       </div>
     </section>
 
-    <section class="section section-status section-wrap" id="about">
-      <div class="section-kicker"><span>06 / PROJECT STATUS</span><span data-i18n="statusKicker">ОТКРЫТОСТЬ И СТАТУС</span></div>
-      <div class="status-layout">
-        <div><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="statusEyebrow">ЧЕСТНО О СТАДИИ ПРОЕКТА</span></p><h2 data-i18n="statusTitle">СНАЧАЛА<br><em>ОСНОВА. ЗАТЕМ МАСШТАБ.</em></h2></div>
-        <div class="status-card">
-          <div class="status-card-top"><span>PLATFORM STATUS</span><span class="status-chip"><i></i><span data-i18n="statusChip">В РАЗРАБОТКЕ</span></span></div>
-          <p data-i18n="statusText">INEVITABLE находится на стадии проектирования и создания цифровой платформы. Этот сайт представляет концепцию и принципы проекта. Организационные подразделения, расследовательские процессы и защищённые каналы ещё не запущены.</p>
-          <div class="status-divider"></div>
-          <div class="status-notice"><svg><use href="#icon-shield"/></svg><p data-i18n="statusNotice">Не отправляйте через этот сайт конфиденциальные сведения, персональные данные, документы или материалы расследований. Форма защищённого приёма обращений пока не действует.</p></div>
-          <div class="status-meta"><span>VERSION 0.2.0</span><span>PUBLIC CONCEPT / 2026</span></div>
-        </div>
+    <section class="principles-section">
+      <div class="section-marker"><span>04 / OPERATING RULES</span><span data-i18n="rulesMarker">ПРИНЦИПЫ РАБОТЫ</span></div>
+      <div class="rules-grid">
+        <div class="rule-item"><span>RULE / 01</span><h3 data-i18n="ruleOne">Только разрешённые источники</h3><p data-i18n="ruleOneText">Работа с публичной информацией и данными, доступ к которым получен законным способом.</p></div>
+        <div class="rule-item"><span>RULE / 02</span><h3 data-i18n="ruleTwo">Происхождение каждого факта</h3><p data-i18n="ruleTwoText">Утверждения должны быть связаны с источниками, датами и историей проверки.</p></div>
+        <div class="rule-item"><span>RULE / 03</span><h3 data-i18n="ruleThree">Человек принимает решения</h3><p data-i18n="ruleThreeText">AI помогает искать и анализировать, но не выносит окончательных обвинений и решений.</p></div>
+        <div class="rule-item"><span>RULE / 04</span><h3 data-i18n="ruleFour">Независимая проверка</h3><p data-i18n="ruleFourText">Ошибки, конфликты интересов и ограничения выводов должны быть видимы.</p></div>
       </div>
     </section>
 
-    <section class="closing section-wrap">
-      <div class="closing-mark"><svg viewBox="0 0 64 40"><use href="#icon-eye"/></svg></div>
-      <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="closingEyebrow">THE INEVITABLE PRINCIPLE</span></p>
-      <h2 data-i18n="closingTitle">ИСТИНА НЕ НУЖДАЕТСЯ<br>В <em>РАЗРЕШЕНИИ ВЛИЯНИЯ.</em></h2>
-      <p data-i18n="closingText">Она нуждается в честном методе, проверяемых доказательствах и людях, готовых отвечать за свои выводы.</p>
-      <a class="button button-primary" href="#top"><span data-i18n="backTop">Вернуться наверх</span><svg><use href="#icon-arrow-up"/></svg></a>
+    <section class="status-section" id="status">
+      <div class="status-left"><p class="eyebrow"><span class="eyebrow-mark"></span><span data-i18n="statusEyebrow">ТЕКУЩЕЕ СОСТОЯНИЕ ПРОЕКТА</span></p><h2 data-i18n="statusTitle">СНАЧАЛА<br><em>ФУНДАМЕНТ.</em></h2><p data-i18n="statusText">INEVITABLE находится на стадии разработки. Сейчас создаются интерфейс, архитектура модулей и методологические стандарты. Полноценный поиск, серверная база, AI-агенты и внешние интеграции ещё не запущены.</p></div>
+      <div class="status-console">
+        <div class="status-console-head"><span>SYSTEM STATUS / BUILD 0.4.0</span><span class="status-badge">IN DEVELOPMENT</span></div>
+        <div class="status-row"><span>PUBLIC WEBSITE</span><b class="state-ready">AVAILABLE</b></div>
+        <div class="status-row"><span>COMMAND CENTER UI</span><b class="state-ready">PROTOTYPE</b></div>
+        <div class="status-row"><span>DATABASE / API</span><b class="state-off">NOT CONNECTED</b></div>
+        <div class="status-row"><span>LIVE SOURCE SEARCH</span><b class="state-off">NOT CONNECTED</b></div>
+        <div class="status-row"><span>AI AGENT NETWORK</span><b class="state-off">PLANNED</b></div>
+        <div class="status-console-foot"><span>LAST UPDATE / DEC 2026</span><span>STATUS IS NOT A CLAIM OF OPERATIONAL CAPABILITY</span></div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-main">
-      <a class="brand footer-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 64 40"><use href="#icon-eye"/></svg><i></i></span><span class="brand-name">INEVITABLE<span>GLOBAL RESEARCH</span></span></a>
-      <p data-i18n="footerLine">Независимые исследования. Человеческое достоинство. Институциональная ответственность.</p>
-      <a class="back-top" href="#top" aria-label="Наверх"><svg><use href="#icon-arrow-up"/></svg></a>
-    </div>
-    <div class="footer-bottom"><span>© <span id="year"></span> INEVITABLE. <span data-i18n="rights">ВСЕ ПРАВА ЗАЩИЩЕНЫ.</span></span><span>JUSTICE / TRUTH / HUMANITY / ACCOUNTABILITY</span><span data-i18n="footerStatus">КОНЦЕПЦИЯ · В РАЗРАБОТКЕ</span></div>
+    <div class="footer-top"><a class="brand footer-brand" href="#top"><span class="brand-eye"><svg viewBox="0 0 64 42"><path d="M3 21S13 5 32 5s29 16 29 16S51 37 32 37 3 21 3 21Z"/><circle cx="32" cy="21" r="9"/><circle class="eye-core" cx="32" cy="21" r="3"/></svg></span><span class="brand-word">INEVITABLE<span>OPEN SOURCE INTELLIGENCE</span></span></a><a href="#top" class="back-top" data-i18n="backTop">НАВЕРХ ↑</a></div>
+    <div class="footer-bottom"><span>INEVITABLE © 2026 / CONCEPT IN DEVELOPMENT</span><span>TRUTH / CONTEXT / EVIDENCE</span><span data-i18n="footerNote">НЕ ОТПРАВЛЯЙТЕ КОНФИДЕНЦИАЛЬНЫЕ ДАННЫЕ ЧЕРЕЗ ЭТОТ САЙТ.</span></div>
   </footer>
-  <div class="scroll-progress" id="scroll-progress"></div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
